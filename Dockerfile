@@ -1,7 +1,13 @@
-FROM nginx
+FROM php:8.2-apache
 
-# Définir le bon répertoire de travail
-WORKDIR /usr/share/nginx/html
+# Installer extensions PHP 7asb lbesoin
+RUN docker-php-ext-install mysqli pdo pdo_mysql
 
-# Copier le contenu de ton projet dans le dossier HTML de Nginx
-COPY . .
+# Copier projet
+COPY . /var/www/html/
+
+# Donner permissions
+RUN chown -R www-data:www-data /var/www/html
+
+# Exposer port
+EXPOSE 80
